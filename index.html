@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>andra-toimg</title>
+<meta name="claude:search" content="andra-toimg mengubah foto dan video menjadi link, bergaya liquid glass dengan animasi. Ada cara pakai, tanya jawab, kotak kontak saat masuk, salin kode HTML dan Markdown, QR, statistik, riwayat, pilihan tema, dan menu gelembung yang bisa digeser. Alat image to URL atau tourl.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><filter id="lens"><feTurbulence type="fractalNoise" baseFrequency=".015" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<header class="top"><b class="brand">andra-toimg</b><small id="hello"></small></header>
+<main>
+<section data-page="home">
+  <h1>Foto &amp; video jadi link</h1>
+  <label class="drop" id="drop">
+    <input class="sr" type="file" id="file" accept="image/*,video/*" multiple>
+    <svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg>
+    <b>Unggah file</b>
+    <small>Maks. 50 MB</small>
+  </label>
+  <label><input type="checkbox" id="zip"> Kompres foto</label>
+  <div id="results" aria-live="polite"></div>
+  <div class="chips"><span>JPG</span><span>PNG</span><span>WEBP</span><span>GIF</span><span>MP4</span><span>MOV</span></div>
+  <h2>Cara pakai</h2>
+  <ol class="steps">
+    <li class="card"><b>Pilih file</b><small>Ketuk kotak unggah, seret file, atau tempel gambar.</small></li>
+    <li class="card"><b>Tunggu sebentar</b><small>Garis progres menunjukkan sudah sampai mana.</small></li>
+    <li class="card"><b>Salin linknya</b><small>Kirim ke chat, pasang di bio, atau pakai di web kamu.</small></li>
+  </ol>
+  <h2>Kenapa andra-toimg</h2>
+  <div class="grid">
+    <div class="card"><b>Link pendek</b><small>andra-toimg.vercel.app/aB3xK9.jpg</small></div>
+    <div class="card"><b>Kualitas asli</b><small>Foto tidak dikompres kecuali kamu mau.</small></div>
+    <div class="card"><b>Bisa video</b><small>MP4, WEBM, dan MOV sampai 50 MB.</small></div>
+    <div class="card"><b>Ada QR</b><small>Teman tinggal scan dari layar HP kamu.</small></div>
+  </div>
+  <h2>Sering ditanyakan</h2>
+  <details class="card"><summary>Apakah linknya bisa hilang?</summary><p>File tetap ada selama tidak dihapus dari penyimpanan.</p></details>
+  <details class="card"><summary>Siapa yang bisa melihat file saya?</summary><p>Siapa saja yang punya linknya, jadi jangan unggah data pribadi.</p></details>
+  <details class="card"><summary>Harus daftar akun?</summary><p>Tidak. Riwayat tersimpan di perangkat kamu sendiri.</p></details>
+  <p class="foot">Dibuat oleh Andra</p>
+</section>
+<section data-page="stat" hidden>
+  <h1>Statistik</h1>
+  <div class="grid" id="nums"></div>
+  <h2>7 hari terakhir</h2>
+  <div class="card chart" id="bars"></div>
+</section>
+<section data-page="akun" hidden>
+  <h1>Akun</h1>
+  <label class="card switch">Kontak saat masuk<input type="checkbox" class="sw" data-welcome></label>
+  <input class="field" id="nm" maxlength="20" placeholder="Nama" aria-label="Nama">
+  <h2>Riwayat</h2>
+  <input class="field" id="q" type="search" placeholder="Cari file" aria-label="Cari">
+  <div id="history"></div>
+  <button class="btn ghost" id="clear">Hapus semua</button>
+</section>
+<section data-page="tema" hidden>
+  <h1>Tema</h1>
+  <div class="grid" id="skins"></div>
+</section>
+<section data-page="kontak" hidden>
+  <h1>Kontak</h1>
+  <a class="card link" style="--c:#25d366" href="https://wa.me/6285137662994" target="_blank" rel="noopener"><span><b>WhatsApp Andra</b><small>6285137662994</small></span>Chat</a>
+  <a class="card link" style="--c:#fe2c55" href="https://www.tiktok.com/@qpirf" target="_blank" rel="noopener"><span><b>TikTok</b><small>@qpirf</small></span>Buka</a>
+  <a class="card link" style="--c:#c13584" href="https://www.instagram.com/lovpyi" target="_blank" rel="noopener"><span><b>Instagram</b><small>@lovpyi</small></span>Buka</a>
+  <a class="card link" style="--c:#128c7e" href="https://whatsapp.com/channel/0029Vb3BMtW9cDDipklDhE1A" target="_blank" rel="noopener"><span><b>Saluran WhatsApp</b><small>Info terbaru</small></span>Ikuti</a>
+</section>
+</main>
+<div class="modal" id="welcome" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="wt">
+    <h2 id="wt">Andra</h2>
+    <div id="wlinks"></div>
+    <label class="switch">Tampilkan saat masuk<input type="checkbox" class="sw" data-welcome></label>
+    <button class="btn big" id="wclose">Keluar</button>
+  </div>
+</div>
+<nav class="nav" id="nav" aria-label="Menu">
+  <span class="blob" id="blob"></span>
+  <button class="tab on" data-p="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Beranda</button>
+  <button class="tab" data-p="stat"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Statistik</button>
+  <button class="tab" data-p="akun"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Akun</button>
+  <button class="tab" data-p="tema"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>Tema</button>
+  <button class="tab" data-p="kontak"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Kontak</button>
+  <button class="mini-btn" id="mini" aria-label="Buka menu"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></button>
+</nav>
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

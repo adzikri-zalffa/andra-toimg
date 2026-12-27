@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "upload.js", "use": "@vercel/node" },
+    { "src": "file.js", "use": "@vercel/node" },
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "style.css", "use": "@vercel/static" },
+    { "src": "app.js", "use": "@vercel/static" },
+    { "src": "blob-client.js", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/api/upload", "dest": "/upload.js" },
+    { "src": "/([A-Za-z0-9]{6}\\.[a-z0-9]+)", "dest": "/file.js?f=$1" },
+    { "src": "/", "dest": "/index.html" },
+    { "handle": "filesystem" }
+  ]
+}
